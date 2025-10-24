@@ -43,3 +43,36 @@ var person2 = {
 };
 
 console.log(person2.canTalk());
+
+// We can create objects via a class rule
+// A class is a blueprint for creating objects
+
+// We can use the 'class' keyword to define our blueprint
+class Person {
+  // properties: do NOT require declaration or initialization
+  username;
+  age;
+  isMarried;
+
+  // contructor function: will run when a object is created from our class definition
+  constructor(usernameParameter, ageParameter, isMarriedParameter) {
+    console.log("Person class constructor function was called!");
+    this.username = usernameParameter;
+    this.age = ageParameter;
+    this.isMarried = isMarriedParameter;
+  }
+
+  // methods: do Not require the function keyword
+  canTalk() {
+    console.log("Hello! My name is " + this.username);
+  }
+}
+
+// create an object from our Person class use the 'new' keyword
+// the 'new' keyword calls the constructor function of the referred class
+// pass in some arguments (values) to contructor for property initialization
+var person3 = new Person("Jack", 35, true);
+console.log(person3);
+
+var person4 = new Person("Jill", 25, false);
+console.log(person4);
